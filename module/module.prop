@@ -1,0 +1,6 @@
+id=xaga_fpslist
+name=刷新率档位扩展 (xaga)
+version=v7-176
+versionCode=7
+author=Doubao
+description=把 settings 里的刷新率下拉扩展为 176/165/90/60/50/48/30，defaultFps=165。需配套打过时序补丁的 vendor_boot
