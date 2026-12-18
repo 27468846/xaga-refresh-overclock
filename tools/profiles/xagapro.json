@@ -1,0 +1,44 @@
+{
+  "device": "xagapro",
+  "model": "Redmi Note 11T Pro+ (xaga / xagapro)",
+  "soc": "MediaTek MT6895 (天玑 8100)",
+  "panel": "1080x2460 IPS LCD, 官方 30/48/50/60/90/120/144",
+  "rom": "MIUI 14 V14.0.7.0.TLOCNXM (Android 13)",
+  "kernel": "5.10.168-android12-9",
+  "panel_modules": [
+    "lib/modules/panel-l16-42-02-0a-dsc-vdo.ko",
+    "lib/modules/panel-l16-36-02-0b-dsc-vdo.ko"
+  ],
+  "modes": [
+    {
+      "symbol": "mode_144hz",
+      "clock": 474421,
+      "_note": "144 那一档原地改成 165 (htotal/vtotal 不动)"
+    },
+    {
+      "symbol": "mode_120hz",
+      "clock": 506049,
+      "timing_from": "mode_144hz",
+      "_note": "120 那一档改成 176 (借用 144 的 blanking, 只换时钟)"
+    }
+  ],
+  "text_patches": [
+    {
+      "symbol": "mtk_panel_ext_param_set",
+      "offset": 368,
+      "bytes": "17fffff2",
+      "_note": "函数+0x170: 未知刷新率 -> b 0xda8 (144 参数分支)"
+    },
+    {
+      "symbol": "mode_switch",
+      "offset": 144,
+      "bytes": "14000079",
+      "_note": "函数+0x90: 未知刷新率 -> b 0x105c (144 切换分支)"
+    }
+  ],
+  "verified_refresh_rates": [165, 176],
+  "rejected_refresh_rates": {
+    "180": "1e9/round(1e9/180)=179.99998, float32 精确比较永远失败",
+    "183": "可匹配, 但链路 95.6% + 行时间 2.15us, 实测偶发卡顿"
+  }
+}
